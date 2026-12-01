@@ -1,101 +1,131 @@
-# Importando clase node 
-from   s02.S02t0201_linked_list import Node  
+
+# Importando clase Node
+from S02t0201_linked_list import Node
 
 # Creando la clase de una lista enlazada
 class SinglyLinkedList:
-    # Consturctor de la clase de una lista enlazada
+
+    # Constructor
     def __init__(self):
         self.head = None
         self.tail = None
         self.size = 0
 
-    # Metodo de insercion de Nodo en la lista
+    # Busqueda de datos en la lista
+    def search(self, data):
+        current = self.head
+
+        while current is not None:
+            if current.data.lower() == data.lower():
+                return current.data
+            current = current.next
+
+        return None
+
+    # Método de inserción de Nodo de la lista
     def append(self, data):
         # Creo el nodo
         new_node = Node(data)
 
-        # Si hay un Tail, el nuevo nodo
-        # Pasa a ser el nuevo Tail
+        # Si hay un tail, el nuevo nodo
+        # pasa a ser el nuevo tail
         if self.tail:
             self.tail.next = new_node
             self.tail = new_node
-         # Si no hay un tail
+
+        # Si no hay tail
         else:
             self.tail = new_node
             self.head = new_node
+
         # Se incrementa size en 1
-        self.size +=1
-        
-        # Si la lista esta vacia 
-        # Apuntamos el head al nuevo nodo
-        # Que se creo
-        if not self.head:
-            self.head = new_node
-            return
-        # Si la lista no esta vacia, hay 
-        # Que recorrer el nodo hasta llegar 
-        # al final de la lista
-        current_node = self.head
-        while current_node.next:
-            current_node = current_node.next
-        # Que hacemos ahora?
-        current_node.next = new_node
-    
-    # Insertando en posicion intermedia  
-    # [A->B->C] -1 2
-    #[0 1 2]
-    # size = 3
+        self.size += 1
+
+    # Insertando en posición intermedia
     def append_at_location(self, data, index):
-        if index > 0 or index > self.size + 1:
-            raise IndexError (f"Indice  {index}fuera de rango")
 
-        # Creamos un nuuevo nodo
-        new_node = Node (data)
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
 
-        # Insertar al inicio 
+        # Crear un nuevo nodo
+        new_node = Node(data)
+
+        # Insertar al inicio de la lista
         if index == 1:
             new_node.next = self.head
             self.head = new_node
-            if self.tail == None:
+
+            if self.tail is None:
                 self.tail = new_node
-                #Incremento en 1 el tamaño  
-                self.size += 1
 
-                #Creando variables de control
-                # Para las inserciones intermedias
-            current = self.head
-            prev = None
-            position = 1
+            self.size += 1
+            return
 
-            # Traversal (recorrido)
-            while current is not None and position <  index:
-                prev = current
-                current = current.next
+        # Creando variables de control
+        # para las inserciones intermedias
+        current = self.head
+        prev = None
+        position = 1
+
+        # Traversal (Recorrido)
+        while current is not None and position < index:
+            prev = current
+            current = current.next
             position += 1
-            # Llegando a la posicion 
-            # Estoy al final?
-            if current is None:
-                prev.next = new_node
-                self.tail = new_node
-                self.size += 1
-                return
-            
 
-     # 1 Creo funcion principal 
+        # Llegando a la posición
+        # ¿Estoy al final?
+        if current is None:
+            prev.next = new_node
+            self.tail = new_node
+            self.size += 1
+            return
+
+        # Si llegamos a una posición intermedia
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    # Imprimir lista
+    def print_list(self):
+        current = self.head
+
+        while current:
+            print(current.data)
+            current = current.next
+
+
 def main():
+
     # Creando una instancia de una lista enlazada
     my_list = SinglyLinkedList()
-    # Agregar elementos a la lista 
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
 
-    # Recorrer la lista
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
-    print()
+    # Agregar elementos a la lista
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
 
-# evaluo el valor de __name__
+    # Imprimiendo lista
+    my_list.print_list()
+
+    print("\n--- Insertando dato intermedio ---")
+
+    my_list.append_at_location("Salt", 2)
+    my_list.print_list()
+
+    # Probando la función de búsqueda
+    data_to_search = ["salt", "pepper", "sugar"]
+
+    for data in data_to_search:
+        found_value = my_list.search(data)
+
+        if found_value:
+            print(f"🌟 Se encontro en la lista: {found_value}")
+        else:
+            print(f"😡 Elemento no encontrado: {data}")
+
+
+# Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
